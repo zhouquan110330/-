@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈若曦 - 视觉设计师</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --border: #222;
+    --text: #e0e0e0;
+    --text-muted: #888;
+    --accent: #d4a574;
+    --accent-dim: rgba(212, 167, 116, 0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Nav ────────────────────────────── */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 48px; height: 72px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .4s, height .4s, padding .4s;
+  }
+  nav.scrolled { border-color: var(--border); height: 56px; padding: 0 48px; }
+  .nav-logo { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); transition: color .25s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── Hero ───────────────────────────── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 0 24px;
+  }
+  .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+  .hero h1 span { color: var(--accent); }
+  .hero .subtitle { margin-top: 20px; font-size: 18px; color: var(--text-muted); font-weight: 400; max-width: 480px; }
+  .hero .scroll-hint { position: absolute; bottom: 40px; font-size: 12px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; animation: fadeBounce 2s infinite; }
+  @keyframes fadeBounce {
+    0%, 100% { opacity:0.4; transform:translateY(0); }
+    50% { opacity:1; transform:translateY(8px); }
+  }
+
+  /* ── Section ────────────────────────── */
+  section { padding: 120px 48px; }
+  .section-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; }
+  .section-title { font-size: clamp(32px, 5vw, 48px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 60px; }
+
+  /* ── Works Grid ─────────────────────── */
+  .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; }
+  .work-card {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border);
+    cursor: pointer; transition: border-color .4s, transform .4s, box-shadow .4s;
+  }
+  .work-card:hover { border-color: #444; transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .work-card .image {
+    width: 100%; aspect-ratio: 4/3; background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; transition: background .5s;
+  }
+  .work-card:nth-child(1) .image { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .work-card:nth-child(2) .image { background: linear-gradient(135deg, #1e1a1a, #3e1616); }
+  .work-card:nth-child(3) .image { background: linear-gradient(135deg, #1a1e1a, #163e2a); }
+  .work-card:nth-child(4) .image { background: linear-gradient(135deg, #1a1a1e, #2a1650); }
+  .work-card:nth-child(5) .image { background: linear-gradient(135deg, #1e1a15, #4a3520); }
+  .work-card .info { padding: 24px 28px; }
+  .work-card .info h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .work-card .info .tags { font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .work-card .info .tags span { padding: 3px 10px; border-radius: 20px; font-size: 11px; background: var(--accent-dim); color: var(--accent); }
+
+  /* ── About ──────────────────────────── */
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-text p { color: var(--text-muted); font-size: 16px; margin-bottom: 16px; line-height: 1.8; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat { padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; text-align: center; }
+  .stat .num { font-size: 40px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; display: block; }
+  .stat .label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ── Services ───────────────────────── */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card { padding: 40px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; transition: border-color .4s; }
+  .service-card:hover { border-color: #444; }
+  .service-card .icon { font-size: 32px; margin-bottom: 20px; }
+  .service-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ── Contact ────────────────────────── */
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-info h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+  .contact-info p { color: var(--text-muted); margin-bottom: 32px; }
+  .contact-link { display: block; font-size: 18px; color: var(--accent); margin-bottom: 8px; transition: opacity .25s; }
+  .contact-link:hover { opacity: 0.7; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 15px; font-family: inherit;
+    outline: none; transition: border-color .25s; resize: vertical;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+  .contact-form button {
+    padding: 14px 32px; border-radius: 12px; border: none;
+    background: #fff; color: #000; font-size: 15px; font-weight: 600;
+    cursor: pointer; align-self: flex-start; transition: opacity .25s, transform .25s;
+  }
+  .contact-form button:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* ── Footer ─────────────────────────── */
+  footer { padding: 40px 48px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+  footer, footer span { font-size: 13px; color: var(--text-muted); }
+  footer .socials { display: flex; gap: 20px; }
+  footer .socials a { transition: color .25s; }
+  footer .socials a:hover { color: var(--text); }
+
+  /* ── Responsive ─────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding:0 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 80px 24px; }
+    .works-grid { grid-template-columns: 1fr; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">R.X.</div>
+  <ul class="nav-links">
+    <li><a href="#works">作品</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#services">服务</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>用设计<span>讲述</span><br>品牌故事</h1>
+  <p class="subtitle">陈若曦 — 视觉设计师 / 品牌顾问，6年深耕品牌视觉与数字体验设计</p>
+  <div class="scroll-hint">↓ 向下探索</div>
+</section>
+
+<section id="works">
+  <div class="section-tag">Selected Works</div>
+  <h2 class="section-title">精选作品</h2>
+  <div class="works-grid">
+    <div class="work-card">
+      <div class="image">🌿</div>
+      <div class="info">
+        <h3>植愈 — 护肤品牌全案设计</h3>
+        <p style="color:var(--text-muted);font-size:14px;">品牌策略 · 视觉识别 · 包装设计</p>
+        <div class="tags"><span>品牌设计</span><span>包装</span></div>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="image">🏗️</div>
+      <div class="info">
+        <h3>Vault — 建筑设计工作室网站</h3>
+        <p style="color:var(--text-muted);font-size:14px;">UX 设计 · 前端开发 · 动效设计</p>
+        <div class="tags"><span>网页设计</span><span>UX/UI</span></div>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="image">☕</div>
+      <div class="info">
+        <h3>山间集 — 精品咖啡品牌重塑</h3>
+        <p style="color:var(--text-muted);font-size:14px;">品牌策略 · VI 系统 · 空间设计</p>
+        <div class="tags"><span>品牌升级</span><span>空间</span></div>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="image">📱</div>
+      <div class="info">
+        <h3>Flow — 冥想 App 设计</h3>
+        <p style="color:var(--text-muted);font-size:14px;">产品设计 · 交互原型 · 设计系统</p>
+        <div class="tags"><span>App设计</span><span>交互</span></div>
+      </div>
+    </div>
+    <div class="work-card">
+      <div class="image">🎬</div>
+      <div class="info">
+        <h3>回声 — 独立电影节主视觉</h3>
+        <p style="color:var(--text-muted);font-size:14px;">海报设计 · 动态视觉 · 周边延展</p>
+        <div class="tags"><span>视觉传达</span><span>动效</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-tag">About</div>
+  <div class="about-inner">
+    <div>
+      <h2 class="section-title" style="margin-bottom:24px;">关于我</h2>
+      <div class="about-text">
+        <p>我是陈若曦，现居杭州。从中国美术学院视觉传达专业毕业后，我一直在探索品牌设计与数字体验的交汇点。</p>
+        <p>我相信好的设计不只是在形式上追求美感，更在于它为品牌传递出独特的声音。每一个项目，我都会深入理解品牌的内核，然后用视觉语言将其放大。</p>
+        <p>曾服务过护肤、咖啡、建筑、科技等多个领域的品牌，擅长将东方美学与现代极简风格相融合。</p>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><span class="num">6+</span><span class="label">年设计经验</span></div>
+      <div class="stat"><span class="num">80+</span><span class="label">完成项目</span></div>
+      <div class="stat"><span class="num">35+</span><span class="label">合作客户</span></div>
+      <div class="stat"><span class="num">12</span><span class="label">行业奖项</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-tag">Services</div>
+  <h2 class="section-title">设计服务</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">🎯</div>
+      <h3>品牌视觉设计</h3>
+      <p>从品牌策略到视觉识别系统，为品牌建立完整统一的视觉语言，包括 Logo、字体、色彩、延展应用等。</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">💻</div>
+      <h3>网站 & 数字产品设计</h3>
+      <p>网页设计、移动端界面设计，从信息架构到高保真原型，打造流畅而富有美感的数字体验。</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">📦</div>
+      <h3>包装设计</h3>
+      <p>产品包装策略及视觉设计，兼顾货架吸引力与品牌调性，涵盖材质、结构与印刷工艺建议。</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">✨</div>
+      <h3>视觉传达 & 插画</h3>
+      <p>活动主视觉、海报、插画、宣传物料等创意设计，以独特的视觉语言传递活动精神与品牌信息。</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Contact</div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>开始合作</h2>
+      <p>如果你有品牌设计、数字产品或其他创意需求，欢迎与我联系。我会在 24 小时内回复。</p>
+      <a class="contact-link" href="mailto:ruoxi@example.com">ruoxi@example.com</a>
+      <span style="color:var(--text-muted);font-size:14px;">微信 — ruoxi_design</span>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="你的名字" required>
+      <input type="email" placeholder="邮箱地址" required>
+      <input type="text" placeholder="项目类型（如：品牌设计 / 网页设计）">
+      <textarea rows="4" placeholder="简单描述你的需求…" required></textarea>
+      <button type="submit">发送消息</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 陈若曦 Ruoxi Chen</span>
+  <div class="socials">
+    <a href="#">Behance</a>
+    <a href="#">Dribbble</a>
+    <a href="#">Instagram</a>
+    <a href="#">小红书</a>
+  </div>
+</footer>
+
+<script>
+  // ── Nav scroll effect ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── Animate cards on scroll ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.work-card, .service-card, .stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // ── Form submit ──
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '已发送 ✓';
+    btn.style.background = 'var(--accent)';
+    setTimeout(() => { btn.textContent = '发送消息'; btn.style.background = '#fff'; }, 2500);
+  }
+</script>
+
+</body>
+</html>
